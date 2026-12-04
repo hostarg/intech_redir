@@ -65,17 +65,27 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
+
+        /* Imágenes ampliables del instructivo */
+        .zoomable-img {
+            cursor: zoom-in;
+            touch-action: manipulation;
+        }
+        #lightbox-img {
+            cursor: zoom-out;
+            touch-action: manipulation;
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-700 font-sans antialiased selection:bg-blue-500 selection:text-white flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-700 font-sans antialiased selection:bg-blue-500 selection:text-white flex flex-col min-h-screen overflow-x-hidden">
 
     <!-- ================= NAVBAR ================= -->
-    <header class="sticky top-0 z-50 bg-white backdrop-blur-md border-b border-slate-100 transition-all duration-300">
+    <header class="sticky top-0 z-40 bg-white backdrop-blur-md border-b border-slate-100 transition-all duration-300">
         <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-[100px]">
+            <div class="flex items-center justify-between h-20 sm:h-[100px]">
                 <!-- Brand Logo -->
-                <a href="https://intech.edu.ar/" class="flex items-center group">
-                    <img src="https://intech.edu.ar/images/logo.svg" alt="INTECH 132" class="h-[60px] sm:h-[75px] w-auto transition-transform duration-200 group-hover:scale-105">
+                <a href="https://intech.edu.ar/" class="flex items-center group shrink-0">
+                    <img src="https://intech.edu.ar/images/logo.svg" alt="INTECH 132" class="h-12 sm:h-[75px] w-auto transition-transform duration-200 group-hover:scale-105">
                 </a>
 
                 <!-- Desktop Navigation Links -->
@@ -103,15 +113,15 @@
             </div>
 
             <!-- Mobile Navigation Menu -->
-            <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 py-4 px-2 space-y-3 bg-white">
-                <a href="https://intech.edu.ar/#inicio" class="mobile-link block px-4 py-2.5 rounded-xl text-lg font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Inicio</a>
-                <a href="https://intech.edu.ar/#carreras" class="mobile-link block px-4 py-2.5 rounded-xl text-lg font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Carreras</a>
-                <a href="https://intech.edu.ar/#faq" class="mobile-link block px-4 py-2.5 rounded-xl text-lg font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Preguntas Frecuentes</a>
-                <a href="https://intech.edu.ar/#ubicacion" class="mobile-link block px-4 py-2.5 rounded-xl text-lg font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Ubicación</a>
-                <a href="https://intech.edu.ar/estudiantes" class="mobile-link block px-4 py-2.5 rounded-xl text-lg font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Estudiantes</a>
+            <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 py-4 px-1 space-y-2 bg-white">
+                <a href="https://intech.edu.ar/#inicio" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Inicio</a>
+                <a href="https://intech.edu.ar/#carreras" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Carreras</a>
+                <a href="https://intech.edu.ar/#faq" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Preguntas Frecuentes</a>
+                <a href="https://intech.edu.ar/#ubicacion" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Ubicación</a>
+                <a href="https://intech.edu.ar/estudiantes" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Estudiantes</a>
 
                 <div class="pt-2">
-                    <a href="https://preinscripciones.guarani.abc.gob.ar" target="_blank" rel="noopener noreferrer" class="mobile-link block w-full text-center px-6 py-3 rounded-xl text-lg font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/20">
+                    <a href="https://preinscripciones.guarani.abc.gob.ar" target="_blank" rel="noopener noreferrer" class="mobile-link block w-full text-center px-6 py-3 rounded-xl text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/20">
                         Ir a SIU Guaraní
                     </a>
                 </div>
@@ -120,155 +130,155 @@
     </header>
 
     <!-- ================= ENCABEZADO DEL INSTRUCTIVO ================= -->
-    <section class="bg-white border-b border-slate-100 py-12 lg:py-16">
+    <section class="bg-white border-b border-slate-100 py-10 sm:py-12 lg:py-16">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs sm:text-sm font-bold tracking-wide uppercase mb-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs sm:text-sm font-bold tracking-wide uppercase mb-4">
                 <i class="fa-solid fa-book-open"></i>
                 <span>Instructivo • Ingresantes 2027</span>
             </div>
 
-            <h1 id="creación-de-cuenta-siu-guaraní-solo-ingresantes-2027" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+            <h1 id="creación-de-cuenta-siu-guaraní-solo-ingresantes-2027" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3 sm:mb-4">
                 Creación de cuenta SIU Guaraní
             </h1>
 
-            <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-6">
-                Guía paso a paso exclusiva para <strong class="text-slate-900">ingresantes 2027</strong>. Seguí estas pantallas para registrar tu usuario y activar tu cuenta antes de preinscribirte a la carrera.
+            <p class="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto mb-6 leading-relaxed">
+                Guía paso a paso exclusiva para <strong class="text-slate-900">ingresantes 2027</strong>. Seguí estas pantallas para registrar tu usuario y activar tu cuenta antes de preinscribirte a la carrera. Tocá cualquier imagen para ampliarla.
             </p>
 
-            <a href="https://preinscripciones.guarani.abc.gob.ar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm sm:text-base font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/35 transition-all duration-200">
-                <i class="fa-solid fa-up-right-from-square"></i>
+            <a href="https://preinscripciones.guarani.abc.gob.ar" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 rounded-xl text-sm sm:text-base font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/35 transition-all duration-200 break-all">
+                <i class="fa-solid fa-up-right-from-square shrink-0"></i>
                 <span>preinscripciones.guarani.abc.gob.ar</span>
             </a>
         </div>
     </section>
 
     <!-- ================= PASOS DEL TUTORIAL ================= -->
-    <main class="flex-1 py-12 lg:py-16">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <main class="flex-1 py-8 sm:py-12 lg:py-16">
+        <div class="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
 
             <!-- Paso 1 -->
-            <article class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200">
-                <div class="flex items-start gap-4 mb-4">
-                    <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+            <article class="bg-white rounded-2xl p-4 sm:p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200">
+                <div class="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
+                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                         1
                     </span>
-                    <div>
-                        <h2 class="text-xl font-bold text-slate-900 mb-1">Ingresá al portal y esperá el turno</h2>
+                    <div class="min-w-0 flex-1">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Ingresá al portal y esperá el turno</h2>
                         <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                             Debés ingresar a <a href="https://preinscripciones.guarani.abc.gob.ar" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-semibold hover:underline break-all">https://preinscripciones.guarani.abc.gob.ar</a>. Vas a ver una pantalla de espera como la siguiente:
                         </p>
                     </div>
                 </div>
-                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mt-4">
-                    <img src="https://intech.edu.ar/images/1.png" alt="Pantalla de espera en SIU Guaraní" class="w-full h-auto object-contain">
+                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mt-3 sm:mt-4">
+                    <img src="https://intech.edu.ar/images/1.png" alt="Pantalla de espera en SIU Guaraní" class="zoomable-img w-full h-auto object-contain block">
                 </div>
             </article>
 
             <!-- Paso 2 -->
-            <article class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200">
-                <div class="flex items-start gap-4 mb-4">
-                    <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+            <article class="bg-white rounded-2xl p-4 sm:p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200">
+                <div class="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
+                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                         2
                     </span>
-                    <div>
-                        <h2 class="text-xl font-bold text-slate-900 mb-1">Redirección al sistema</h2>
+                    <div class="min-w-0 flex-1">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Redirección al sistema</h2>
                         <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                             Pasado el tiempo (que suele ser menor al estimado), el sistema te redirigirá a otra pantalla.
                         </p>
                     </div>
                 </div>
-                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mt-4">
-                    <img src="https://intech.edu.ar/images/2.png" alt="Pantalla principal de acceso a SIU Guaraní" class="w-full h-auto object-contain">
+                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mt-3 sm:mt-4">
+                    <img src="https://intech.edu.ar/images/2.png" alt="Pantalla principal de acceso a SIU Guaraní" class="zoomable-img w-full h-auto object-contain block">
                 </div>
             </article>
 
             <!-- Paso 3 -->
-            <article class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200">
-                <div class="flex items-start gap-4 mb-4">
-                    <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+            <article class="bg-white rounded-2xl p-4 sm:p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200">
+                <div class="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
+                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                         3
                     </span>
-                    <div>
-                        <h2 class="text-xl font-bold text-slate-900 mb-1">Creá un &ldquo;Nuevo Usuario&rdquo;</h2>
+                    <div class="min-w-0 flex-1">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Creá un &ldquo;Nuevo Usuario&rdquo;</h2>
                         <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-3">
                             Deberás crear un <strong class="text-slate-900">&ldquo;Nuevo Usuario&rdquo;</strong> pulsando en el botón <strong class="text-slate-900">&ldquo;Registrarse&rdquo;</strong>. Se abre una pantalla en donde debés ingresar tus datos.
                         </p>
-                        <div class="flex items-start gap-3 p-4 rounded-xl bg-blue-50 border border-blue-100 text-blue-900 text-sm">
-                            <i class="fa-solid fa-circle-info text-blue-600 mt-0.5 shrink-0"></i>
+                        <div class="flex items-start gap-3 p-3.5 sm:p-4 rounded-xl bg-blue-50 border border-blue-100 text-blue-900 text-xs sm:text-sm">
+                            <i class="fa-solid fa-circle-info text-blue-600 mt-0.5 shrink-0 text-sm sm:text-base"></i>
                             <p class="leading-relaxed">
                                 Es importante tener en cuenta que el <strong>e-mail debe estar activo y accesible</strong>, ya que es allí donde se enviará la información necesaria para la activación de la cuenta.
                             </p>
                         </div>
                     </div>
                 </div>
-                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mt-4">
+                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mt-3 sm:mt-4">
                     <!-- Recordá reemplazar esta ruta local por la URL pública de la imagen (ej: https://intech.edu.ar/images/3.png) -->
-                    <img src="C:\Users\QWERTY\Desktop\SIU\insc\3.png" alt="Formulario de registro de nuevo usuario" class="w-full h-auto object-contain">
+                    <img src="C:\Users\QWERTY\Desktop\SIU\insc\3.png" alt="Formulario de registro de nuevo usuario" class="zoomable-img w-full h-auto object-contain block">
                 </div>
             </article>
 
             <!-- Paso 4 -->
-            <article class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200">
-                <div class="flex items-start gap-4 mb-4">
-                    <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+            <article class="bg-white rounded-2xl p-4 sm:p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200">
+                <div class="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
+                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                         4
                     </span>
-                    <div>
-                        <h2 class="text-xl font-bold text-slate-900 mb-1">Confirmación de envío</h2>
+                    <div class="min-w-0 flex-1">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Confirmación de envío</h2>
                         <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                             Al finalizar, se mostrará esta pantalla.
                         </p>
                     </div>
                 </div>
-                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mt-4">
-                    <img src="https://intech.edu.ar/images/4.png" alt="Pantalla de registro finalizado" class="w-full h-auto object-contain">
+                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mt-3 sm:mt-4">
+                    <img src="https://intech.edu.ar/images/4.png" alt="Pantalla de registro finalizado" class="zoomable-img w-full h-auto object-contain block">
                 </div>
             </article>
 
             <!-- Paso 5 -->
-            <article class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200">
-                <div class="flex items-start gap-4 mb-4">
-                    <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+            <article class="bg-white rounded-2xl p-4 sm:p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200">
+                <div class="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
+                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                         5
                     </span>
-                    <div>
-                        <h2 class="text-xl font-bold text-slate-900 mb-1">Activá la cuenta desde tu correo</h2>
+                    <div class="min-w-0 flex-1">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Activá la cuenta desde tu correo</h2>
                         <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                             Vas a recibir un email con los datos ingresados. Debés hacer clic en el enlace al lado del <strong class="text-slate-900">&ldquo;Punto verde&rdquo;</strong> para activar la cuenta.
                         </p>
                     </div>
                 </div>
-                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mt-4">
-                    <img src="https://intech.edu.ar/images/5.png" alt="Correo electrónico con enlace al lado del punto verde para activar la cuenta" class="w-full h-auto object-contain">
+                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mt-3 sm:mt-4">
+                    <img src="https://intech.edu.ar/images/5.png" alt="Correo electrónico con enlace al lado del punto verde para activar la cuenta" class="zoomable-img w-full h-auto object-contain block">
                 </div>
             </article>
 
             <!-- Paso 6 -->
-            <article class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200">
-                <div class="flex items-start gap-4 mb-4">
-                    <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+            <article class="bg-white rounded-2xl p-4 sm:p-8 border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200">
+                <div class="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
+                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                         6
                     </span>
-                    <div>
-                        <h2 class="text-xl font-bold text-slate-900 mb-1">Cuenta activada</h2>
+                    <div class="min-w-0 flex-1">
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Cuenta activada</h2>
                         <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                             Se abre una ventana con la confirmación.
                         </p>
                     </div>
                 </div>
-                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mt-4">
-                    <img src="https://intech.edu.ar/images/6.png" alt="Ventana de confirmación de cuenta activada" class="w-full h-auto object-contain">
+                <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100 mt-3 sm:mt-4">
+                    <img src="https://intech.edu.ar/images/6.png" alt="Ventana de confirmación de cuenta activada" class="zoomable-img w-full h-auto object-contain block">
                 </div>
             </article>
 
             <!-- Cierre / Próximo paso -->
-            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-blue-100 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-                <div class="flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0">
+            <div class="bg-white rounded-2xl p-5 sm:p-8 border border-blue-100 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6">
+                <div class="flex items-start gap-3.5 sm:gap-4">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg sm:text-xl shrink-0">
                         <i class="fa-solid fa-circle-check"></i>
                     </div>
                     <div>
-                        <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">¡Listo! Ya tenés tu cuenta SIU</h2>
+                        <h2 class="text-base sm:text-xl font-bold text-slate-900 mb-1">¡Listo! Ya tenés tu cuenta SIU</h2>
                         <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                             Con esto ya creaste la cuenta en la plataforma SIU. Ahora solo te queda realizar la <strong>Preinscripción a la carrera elegida</strong>.
                         </p>
@@ -277,14 +287,14 @@
             </div>
 
             <!-- Cartel de aviso: si algo no funciona, ir al instituto -->
-            <div class="bg-amber-50 rounded-2xl p-6 sm:p-7 border border-amber-200 shadow-sm flex items-start gap-4">
-                <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">
+            <div class="bg-amber-50 rounded-2xl p-5 sm:p-7 border border-amber-200 shadow-sm flex flex-col sm:flex-row items-start gap-3.5 sm:gap-4">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg sm:text-xl shrink-0">
                     <i class="fa-solid fa-triangle-exclamation"></i>
                 </div>
                 <div class="space-y-1">
-                    <h2 class="text-lg font-bold text-amber-950">¿Algo no funcionó o tuviste algún inconveniente?</h2>
+                    <h2 class="text-base sm:text-lg font-bold text-amber-950">¿Algo no funcionó o tuviste algún inconveniente?</h2>
                     <p class="text-amber-900/90 text-sm sm:text-base leading-relaxed">
-                        Si tenés algún problema durante el registro o la activación, acercate personalmente al Instituto para que te ayudemos.
+                        Si tenés algún problema durante el registro o la activación, acercate al instituto en <strong class="text-amber-950">Zapiola 215, Planta Alta</strong> (Colegio Nacional, Chacabuco), de lunes a viernes de <strong class="text-amber-950">18:30 a 22:00 hs</strong>, para que te ayudemos.
                     </p>
                 </div>
             </div>
@@ -292,20 +302,35 @@
         </div>
     </main>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="bg-slate-900 text-slate-400 text-sm py-12 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+    <!-- ================= VISOR DE IMAGEN (LIGHTBOX) ================= -->
+    <div id="image-lightbox" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm p-3 sm:p-6 flex flex-col items-center justify-center" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+        <button id="lightbox-close-btn" type="button" aria-label="Cerrar imagen ampliada" class="absolute top-3 right-3 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition-colors focus:outline-none">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
 
-                <div class="flex items-center gap-3">
+        <div class="max-w-6xl w-full max-h-[85vh] flex items-center justify-center overflow-auto">
+            <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[85vh] w-auto h-auto rounded-xl shadow-2xl object-contain select-none">
+        </div>
+
+        <p id="lightbox-caption" class="mt-3 text-xs sm:text-sm text-slate-300 text-center">
+            Tocá la imagen o fuera de ella para volver a miniatura
+        </p>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-slate-900 text-slate-400 text-sm py-10 sm:py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+
+                <div class="flex flex-col sm:flex-row items-center gap-3">
                     <img src="https://intech.edu.ar/images/logo.svg" alt="INTECH 132" class="h-10 w-auto brightness-0 invert">
-                    <div class="flex flex-col border-l border-slate-800 pl-3">
-                        <span class="text-base text-slate-500">Instituto Superior de Formación Técnica N° 132</span>
-                        <span class="text-base text-slate-500">Zapiola 215 Planta alta</span>
+                    <div class="flex flex-col sm:border-l sm:border-slate-800 sm:pl-3">
+                        <span class="text-sm sm:text-base text-slate-400">Instituto Superior de Formación Técnica N° 132</span>
+                        <span class="text-sm sm:text-base text-slate-500">Zapiola 215 Planta alta</span>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-center gap-6 text-slate-300 font-medium text-sm">
+                <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-slate-300 font-medium text-sm">
                     <a href="https://instagram.com/intech132/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-white transition-colors" aria-label="Instagram">
                         <i class="fa-brands fa-instagram text-lg text-pink-500"></i>
                         <span>Instagram</span>
@@ -314,8 +339,8 @@
                         <i class="fa-brands fa-facebook text-lg text-blue-500"></i>
                         <span>Facebook</span>
                     </a>
-                    <a href="mailto:isft132@abc.gob.ar" class="flex items-center gap-2 hover:text-white transition-colors">
-                        <i class="fa-solid fa-envelope text-blue-500"></i>
+                    <a href="mailto:isft132@abc.gob.ar" class="flex items-center gap-2 hover:text-white transition-colors break-all">
+                        <i class="fa-solid fa-envelope text-blue-500 shrink-0"></i>
                         <span>isft132@abc.gob.ar</span>
                     </a>
                 </div>
@@ -326,6 +351,7 @@
 
     <!-- ================= JAVASCRIPT ================= -->
     <script>
+        // Menú móvil
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const menuIcon = document.getElementById('menu-icon');
@@ -350,6 +376,48 @@
                 menuIcon.classList.remove('fa-xmark');
                 menuIcon.classList.add('fa-bars');
             });
+        });
+
+        // Ampliar / reducir imágenes al pulsar
+        const lightbox = document.getElementById('image-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+        const zoomableImgs = document.querySelectorAll('.zoomable-img');
+
+        function openLightbox(imgElement) {
+            lightboxImg.src = imgElement.currentSrc || imgElement.src;
+            lightboxImg.alt = imgElement.alt || 'Imagen ampliada';
+            lightboxCaption.textContent = imgElement.alt
+                ? `${imgElement.alt} • Tocá de nuevo para volver a miniatura`
+                : 'Tocá la imagen o fuera de ella para volver a miniatura';
+            lightbox.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightboxImg.src = '';
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        zoomableImgs.forEach(img => {
+            img.addEventListener('click', () => openLightbox(img));
+        });
+
+        // Al pulsar sobre la imagen ampliada o sobre el fondo oscuro, vuelve a miniatura
+        lightboxImg.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.parentElement === lightbox.querySelector('div')) {
+                closeLightbox();
+            }
+        });
+        lightboxCloseBtn.addEventListener('click', closeLightbox);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                closeLightbox();
+            }
         });
     </script>
 </body>
